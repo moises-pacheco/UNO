@@ -1,0 +1,37 @@
+import { Carta } from "./carta.js";
+
+class Cartas_Mazo {
+
+    cartas = [];
+
+    constructor() {
+
+        //Un array de los colores permitidos para luego ir agregándolo uno por uno.
+        const colores = ["rojo", "amarillo", "verde", "azul"];
+
+        //Cartas normales y cartas con acción
+        for (const color of colores) {
+
+            // 1 carta de número 0
+            this.cartas.push(new Carta(0, color, false, false));
+
+            // 2 cartas de números 1-9
+            for (let num = 1; num <= 9; num++) {
+                this.cartas.push(new Carta(num, color, false, false));
+                this.cartas.push(new Carta(num, color, false, false));
+            }
+
+            // 2 cartas de reversa (placeholder número 0)
+            this.cartas.push(new Carta(0, color, true, false));
+            this.cartas.push(new Carta(0, color, true, false));
+
+            // 2 cartas de bloqueo (placeholder número 0)
+            this.cartas.push(new Carta(0, color, false, true));
+            this.cartas.push(new Carta(0, color, false, true));
+        }
+
+
+        //Cartas comodines
+
+    }
+}

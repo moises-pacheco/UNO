@@ -343,7 +343,7 @@ body::before{
         0deg,
         transparent,
         transparent 2px,
-        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.3) 2px,
         rgba(0, 0, 0, 0.1) 4px
     );
     pointer-events: none;
@@ -360,7 +360,7 @@ body::after {
     height: 100%;
     background: radial-gradient(
         ellipse at center,
-        transparent 55%,
+        transparent 45%,
         rgba(0, 0, 0, 0.75) 100%
     );
     pointer-events: none;

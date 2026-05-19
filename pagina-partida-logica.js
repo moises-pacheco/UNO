@@ -31,7 +31,7 @@ function iniciar_pausar_musica() {
     } else {
         btn_musica.textContent = "🔊";
         psychosocial.play();
-        psychosocial.volume = 0.2;
+        psychosocial.volume = 0.05;
         iniciar_pausar++;
     }
 
