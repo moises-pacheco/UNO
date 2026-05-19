@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="./pagina-partida-estilo.css" />
+    <title>¡ES MOMENTO DE JUGAR!</title>
+  </head>
+  <body>
+    <!--DIV DÓNDE SE ENCUENTRA TODA LA INTERFAZ-->
+
+    <div class="partida">
+      <div class="header">
+        <h1>PLAY OR DIE</h1>
+      </div>
+      <!--DIV DE LAS CARTAS DEL JUGADOR Y DEL ENEMIGO-->
+      <div class="jugador-vs-enemigo">
+        <!--DIV DEL JUGADOR-->
+        <div class="jugador">
+          <div class="nombre-jugador"><h1>MOISÉS</h1></div>
+          <div class="cartas-jugador">
+            <img src="./img/cartas/cartas-verdes/6-color-verde.png" alt="" />
+          </div>
+          <div class="cartas-jugador-cantidad">
+            <p>6 cartas</p>
+          </div>
+        </div>
+
+        <!--DIV DE PADRE DE LA PARTIDA Y EL MAZO-->
+        <div class="partida-elementos">
+          <!--DIV DE PADRE DE LA PARTIDA-->
+          <div class="partida-cartas-padre">
+            <div class="partidas-cartas-nombre"><h1>Partida</h1></div>
+            <div class="partida-cartas">
+              <img src="./img/cartas/cartas-rojas/3-color-rojo.png" alt="" />
+            </div>
+          </div>
+          <!--DIV DE PADRE DEL MAZO-->
+          <div class="partida-mazo-padre">
+            <div class="partida-mazo-nombre"><h1>Mazo</h1></div>
+            <div class="partida-mazo">
+              <img src="./img/cartas/carta-mazo/uno-carta.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <!--DIV DEL ENEMIGO-->
+        <div class="enemigo">
+          <div class="nombre-enemigo"><h1>HUGO</h1></div>
+          <div class="cartas-enemigo">
+            <img
+              src="./img/cartas/cartas-amarillas/5-color-amarillo.png"
+              alt=""
+            />
+          </div>
+          <div class="cartas-enemigo-cantidad">
+            <p>3 cartas</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="turno-jugadores">
+        <div class="turno-jugador">
+          <h1>TURNO DE MOISÉS</h1>
+        </div>
+      </div>
+    </div>
+
+    <script src="./pagina-partida-logica.js"></script>
+  </body>
+</html>
