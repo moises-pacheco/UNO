@@ -7,11 +7,22 @@
     <title>¡ES MOMENTO DE JUGAR!</title>
   </head>
   <body>
-    <!--DIV DÓNDE SE ENCUENTRA TODA LA INTERFAZ-->
 
+
+
+    <!--CANCIONES PARA UTILIZARSE EN LA PARTIDA-->
+
+    <audio src="./songs/psychosocial.mp4" id="psychosocial"></audio>
+
+    <!--DIV DÓNDE SE ENCUENTRA TODA LA INTERFAZ-->
     <div class="partida">
       <div class="header">
-        <h1>PLAY OR DIE</h1>
+        <div class="header-texto-play-or-die">
+          <h1 class="header-play-or-die">PLAY OR DIE</h1>
+        </div>
+        <div class="header-img-volumen">
+          <p class="header-img" id="btn-musica">🔇</p>
+        </div>
       </div>
       <!--DIV DE LAS CARTAS DEL JUGADOR Y DEL ENEMIGO-->
       <div class="jugador-vs-enemigo">
@@ -38,8 +49,8 @@
           <!--DIV DE PADRE DEL COLOR ACTUAL-->
           <div class="partida-color-padre">
             <div class="partida-color-nombre"><h1>Color</h1></div>
-            <div class="partida-color" id="current-color-display">
-              <div class="color-indicator" id="color-indicator"></div>
+            <div class="partida-color" >
+              <div class="color-indicator"></div>
             </div>
           </div>
           <!--DIV DE PADRE DEL MAZO-->

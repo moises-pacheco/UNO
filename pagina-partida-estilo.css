@@ -41,11 +41,14 @@ p {
 */
 
 .header{
-    display: flex;
-    align-items: center;
+    display: grid;
+    align-self: center;
     justify-content: center;
     width: 100%;
     font-size: 2.4em;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas: 
+    ". playOrDie volumen";
 }
 
 .header h1{
@@ -55,6 +58,32 @@ p {
     animation-timing-function: ease-in-out;
     animation-iteration-count: infinite;
     animation-direction: alternate; /* -> Cambia la dirección de 0 a 100 y luego de 100 a 0 */
+}
+
+.header-texto-play-or-die{
+    grid-area: playOrDie;
+}
+
+.header-img-volumen{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-area: volumen;
+}
+
+.header-img{
+    font-size: 1em;
+    background-color: #7d0000;
+    box-shadow: 0 .2em 0 black;
+    border: 2px solid #FF0000;
+    padding: .1em 1em;
+    border-radius: 2em;
+    transition: 0.8s ease-in-out;
+}
+
+.header-img:hover{
+    cursor: pointer;
+    background-color: #bb0000;
 }
 
 /*
@@ -240,6 +269,7 @@ p {
     border-radius: 1em;
     border: 2px solid black;
     background: linear-gradient(120deg, rgba(0, 0, 0, 0.699), rgba(0, 0, 0, 0.699));
+    box-shadow: 0 0 .8em rgba(126, 123, 123, 0.45);
 
 
 }
