@@ -5,6 +5,11 @@
     color: #e8e8e8;
 }
 
+html, body {
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
 
 /*
     * BODY 
@@ -192,6 +197,40 @@ p {
 .partida-cartas {}
 
 /*
+    * DIV DEL COLOR ACTUAL
+*/
+
+.partida-color-padre {
+    margin-top: 2em;
+    padding: .8em;
+    border-radius: 1em;
+    border: 2px solid black;
+    background: linear-gradient(120deg, rgba(0, 0, 0, 0.699), rgba(0, 0, 0, 0.699));
+}
+
+.partida-color-nombre h1 {
+    font-family: 'Special Elite', sans-serif;
+    color: red;
+}
+
+.partida-color {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: .4em;
+}
+
+.color-indicator {
+    width: 3em;
+    height: 3em;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background-color: #ff0000;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 0 1em rgba(255, 0, 0, 0.6);
+}
+
+/*
     * DIV DEL MAZO
 */
 
@@ -244,4 +283,80 @@ p {
     border-radius: 4em;
     box-shadow: 0 0 .2em #ff5959;
     background: linear-gradient(120deg, rgba(0, 0, 0, 0.699), rgba(0, 0, 0, 0.699));
+}
+
+/*
+    * VHS EFFECTS
+*/
+
+/* Se crea el efecto VHS*/
+
+#vhs-noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Se agrega el "efecto" al cuerpo de la página desde CSS */
+body::before{
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.1) 2px,
+        rgba(0, 0, 0, 0.1) 4px
+    );
+    pointer-events: none;
+    z-index: 9996;
+}
+
+/* Se agrega el "efecto" al cuerpo de la página desde CSS */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 55%,
+        rgba(0, 0, 0, 0.75) 100%
+    );
+    pointer-events: none;
+    z-index: 9996;
+}
+
+/* Se le agrega una animación  al div que contiene todo los elementos de la partida.*/
+.partida {
+    animation: vhs-jitter 0.08s infinite;
+}
+
+@keyframes vhs-jitter {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-0.5px, 0.3px); }
+    50% { transform: translate(0.8px, -0.4px); }
+    75% { transform: translate(-0.3px, 0.1px); }
+    100% { transform: translate(0, 0); }
+}
+
+
+/* Se le agrega la animación del efecto de cambio de tonalidad y saturación al cuerpo de la página.*/
+body {
+    animation: vhs-color-drift 6s infinite alternate ease-in-out;
+}
+
+@keyframes vhs-color-drift {
+    0% { filter: hue-rotate(0deg) saturate(1); }
+    100% { filter: hue-rotate(2deg) saturate(1.8); }
 }

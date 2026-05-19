@@ -35,6 +35,13 @@
               <img src="./img/cartas/cartas-rojas/3-color-rojo.png" alt="" />
             </div>
           </div>
+          <!--DIV DE PADRE DEL COLOR ACTUAL-->
+          <div class="partida-color-padre">
+            <div class="partida-color-nombre"><h1>Color</h1></div>
+            <div class="partida-color" id="current-color-display">
+              <div class="color-indicator" id="color-indicator"></div>
+            </div>
+          </div>
           <!--DIV DE PADRE DEL MAZO-->
           <div class="partida-mazo-padre">
             <div class="partida-mazo-nombre"><h1>Mazo</h1></div>
@@ -65,6 +72,8 @@
         </div>
       </div>
     </div>
+
+    <canvas id="vhs-noise"></canvas>
 
     <script src="./pagina-partida-logica.js"></script>
   </body>
