@@ -1,37 +1,43 @@
 import { Carta } from "./carta.js";
+import { Cartas_Comodin } from "./carta-comodin.js";
 
-class Cartas_Mazo {
+export class Cartas_Mazo {
+  cartas = [];
 
-    cartas = [];
+  constructor() {
+    //Un array de los colores permitidos para luego ir agregándolo uno por uno.
+    const colores = ["rojo", "amarillo", "verde", "azul"];
 
-    constructor() {
+    //Cartas normales y cartas con acción
+    for (const color of colores) {
+      // 1 carta de número 0
+      this.cartas.push(new Carta(0, color, false, false));
 
-        //Un array de los colores permitidos para luego ir agregándolo uno por uno.
-        const colores = ["rojo", "amarillo", "verde", "azul"];
+      // 2 cartas de números 1-9
+      for (let num = 1; num <= 9; num++) {
+        this.cartas.push(new Carta(num, color, false, false));
+        this.cartas.push(new Carta(num, color, false, false));
+      }
 
-        //Cartas normales y cartas con acción
-        for (const color of colores) {
+      // 2 cartas de reversa (placeholder número 0)
+      this.cartas.push(new Carta(0, color, true, false));
+      this.cartas.push(new Carta(0, color, true, false));
 
-            // 1 carta de número 0
-            this.cartas.push(new Carta(0, color, false, false));
-
-            // 2 cartas de números 1-9
-            for (let num = 1; num <= 9; num++) {
-                this.cartas.push(new Carta(num, color, false, false));
-                this.cartas.push(new Carta(num, color, false, false));
-            }
-
-            // 2 cartas de reversa (placeholder número 0)
-            this.cartas.push(new Carta(0, color, true, false));
-            this.cartas.push(new Carta(0, color, true, false));
-
-            // 2 cartas de bloqueo (placeholder número 0)
-            this.cartas.push(new Carta(0, color, false, true));
-            this.cartas.push(new Carta(0, color, false, true));
-        }
-
-
-        //Cartas comodines
-
+      // 2 cartas de bloqueo (placeholder número 0)
+      this.cartas.push(new Carta(0, color, false, true));
+      this.cartas.push(new Carta(0, color, false, true));
     }
+
+    //Asignar los comodines (solo permiten cuatro cartas para +4 y cuatro cartas para cambio de color).
+    for (let i = 0; i <= 4; i++) {
+      this.cartas.push(new Cartas_Comodin("Más cuatro", true, false)); // Carta: +4
+      this.cartas.push(new Cartas_Comodin("Cambio de color", false, true)); // Carta: Cambio de color.
+    }
+  }
+
+
+
+  repatirCartas(){
+    
+  }
 }
