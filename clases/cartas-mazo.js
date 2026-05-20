@@ -35,9 +35,29 @@ export class Cartas_Mazo {
     }
   }
 
+  //Método para repatir cartas y que las cartas se asignen de manera aleatoria.
+  /**
+   *
+   * @param {Array} jugadores_partida
+   */
+
+  repartirCartas(jugadores_partida) {
+    //Bucle para identificar los jugadores.
+    for (let i = 0; i <= jugadores_partida.length; i++) {
+      //Bucle para repartir 7 cartas en cada iteración.
+      for (let y = 0; i <= 7; i++) {
+        jugadores_partida[i].cartas.push(new this.cartas[generarNumeroAleatorioParaPosicionDeCartas()]()); //Me devuelve una carta aleatoria y se la asigna al jugador.
+      }
+    }
+  }
 
 
-  repatirCartas(){
-    
+
+  //Método para generar número aleatorio entre las cartas del mazo.
+  generarNumeroAleatorioParaPosicionDeCartas(){
+    let maximo_cartas_mazo = this.cartas.length; // -> Máximo de cartas que hay en el mazo.
+    let minimo_cartas_mazo = 1; // -> Mínimo de cartas que hay en el mazo.
+    let numeroAleatorio = Math.floor(Math.random() * (maximo_cartas_mazo - minimo_cartas_mazo + 1) + minimo_cartas_mazo); // Número aleatorio almacenado.
+    return numeroAleatorio;
   }
 }

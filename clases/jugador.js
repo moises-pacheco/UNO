@@ -1,4 +1,5 @@
 import { Cartas_Mazo } from "./cartas-mazo";
+import { Partida } from "./partida";
 
 export class Jugador {
   constructor(nombre, cartas, ) {
@@ -7,10 +8,34 @@ export class Jugador {
     
   }
 
-  lanzarCarta() {
+
+
+
+  //Método para seleccionar carta:
+  seleccionarCarta(){
+
+  }
+  
+
+  //Método para que el jugador pueda lanzar una carta de su baraja.
+  //Falta la última carta de la partida. -- PENDIENTE
+/**
+ * 
+ * @param {Partida} partida 
+ */
+
+  lanzarCarta(partida) {
+    console.log("qué carta quieres lanzar?"); // -> Le pregunta al jugador.
+    let carta_posicion = 0; // -> Se inicializa una variable para saber la posición de la iteración.
+    this.cartas.forEach(carta =>{
+      console.log(`Posición: ${carta_posicion}, Carta: ${carta.getCarta()}`); // -> Muestra por pantalla las cartas que tiene el jugador.
+      carta_posicion++; // -> Se le suma +1 a la variable carta_posicion.
+    })
 
     //1. Permite al jugador seleccionar una carta. [<- A, D ->]
     //2. Si la carta seleccionada no coincide con el color o no se puede utilizar, se bloquea.
+
+    partida.agregarCartaJugador();
 
     console.log("El jugador lanza la carta.");
   }
@@ -21,7 +46,9 @@ export class Jugador {
    * @param {Cartas_Mazo} carta_mazo
    */
 
-  //Falta la última carta de la partida.
+
+  //Método para que el jugador pueda robar una carta del mazo.
+  //Falta la última carta de la partida. -- PENDIENTE
   robarCarta(carta_mazo) {
     //Si el color que está en la partida no la tiene el jugador, tiene que robar.
     let longitud_maxima_mazo = carta_mazo.cartas.length; // -> El máximo de cartas que tiene el mazo.
@@ -34,5 +61,11 @@ export class Jugador {
     console.log(`Se ha agregado una nueva carta al jugador: ${this.nombre}`);
     console.log(`Cantidad de cartas que tiene el jugador ${this.nombre} son: ${this.cartas.length}`);
     
+  }
+
+
+  //Método para que el jugador pueda recibir una carta del mazo.
+  recibirCarta(){
+
   }
 }
