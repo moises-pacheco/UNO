@@ -7,39 +7,46 @@ export class Jugador {
     this.nombre = nombre; // Nombre del jugador.
     this.cartas = []; // Crear un array de cartas para almacenar las cartas.
     this.carta_seleccionada = null;
+    this.carta_previsualizacion = null;
     this.jugador_indice_carta = 0; // Con este indice podré identifica dónde está parado el jugador.
   }
 
-
   /**
-   * 
-   * @param {HTMLImageElement} carta_img 
+   * @param {Partida} partida
+   * @param {HTMLImageElement} carta_img
    */
 
-
   //Método para seleccionar carta:
-  seleccionarCarta(carta_img) {
+  seleccionarCarta(carta_img, partida) {
     const moverCartas = (tecla) => {
-      if(tecla.key.toLowerCase() === "a"){
-        if(this.jugador_indice_carta < 0){
-          this.jugador_indice_carta = this.cartas.length; // Si quiere ir más atrás de la primera carta, lo lleva a la última carta.
+      if (tecla.key.toLowerCase() === "a") {
+        if (this.jugador_indice_carta <= 0) {
+          this.jugador_indice_carta = this.cartas.length - 1; // Si quiere ir más atrás de la primera carta, lo lleva a la última carta.
         }
+        console.log(this.jugador_indice_carta);
+        console.log(this.cartas.length);
         this.jugador_indice_carta--;
       }
 
-      if(tecla.key.toLowerCase() === "d"){
-        if(this.jugador_indice_carta > this.cartas.length){
-          this.jugador_indice_carta = 0; // Si quiere ir más alla de la longitud de las cartas, vuelve a la primera.
+      if (tecla.key.toLowerCase() === "d") {
+        if (this.jugador_indice_carta == this.cartas.length - 1) {
+          this.jugador_indice_carta = -1; // Si quiere ir más alla de la longitud de las cartas, vuelve a la primera.
         }
+        console.log(this.jugador_indice_carta);
+        console.log(this.cartas.length);
         this.jugador_indice_carta++;
-
       }
 
-      this.carta_seleccionada = this.cartas[this.jugador_indice_carta]; // -> Almacena la carta que está viendo el usuario.
-      carta_img.src = this.carta_seleccionada.obtenerRutaImagen(); //Cambia la imágen por la que está viendo actualmente.
-    }
+      if (tecla.key === "Enter") {
+        this.carta_seleccionada = this.cartas[this.jugador_indice_carta]; //Guarda la carta seleccionada.
+        this.lanzarCarta(partida);
+      }
 
-    document.addEventListener('keydown', moverCartas);
+      this.carta_previsualizacion = this.cartas[this.jugador_indice_carta];
+      carta_img.src = this.carta_previsualizacion.obtenerRutaImagen();
+    };
+
+    document.addEventListener("keydown", moverCartas);
   }
 
   //Método para que el jugador pueda lanzar una carta de su baraja.
@@ -53,9 +60,14 @@ export class Jugador {
   //2. Si la carta seleccionada no coincide con el color o no se puede utilizar, se bloquea.
 
   lanzarCarta(partida) {
-   
-
-    console.log("El jugador lanza la carta.");
+    if(partida.getUltimaCarta().getColor() === this.carta_seleccionada.getColor() || 
+       partida.getUltimaCarta().getNumero() === this.carta_seleccionada.getNumero()
+  ){
+    partida.jugarCarta(this.carta_seleccionada); //El jugador juega la carta.
+    this.cartas.splice(this.jugador_indice_carta,1); //Se elimina dicha carta del mazo del jugador.
+  }else{
+    console.log("No puedes utilizar esta carta");
+  }
   }
 
   //JSDoc

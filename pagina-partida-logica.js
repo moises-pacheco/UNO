@@ -6,6 +6,7 @@ import { Carta } from "./clases/carta.js";
 import { Cartas_Mazo } from "./clases/cartas-mazo.js";
 import { Partida } from "./clases/partida.js";
 import { Jugador } from "./clases/jugador.js";
+import { Enemigo } from "./clases/enemigo.js";
 
 const psychosocial = document.getElementById("psychosocial");
 
@@ -43,20 +44,24 @@ function iniciar_pausar_musica() {
     console.log(iniciar_pausar);
 }
 
-const carta_jugador_img = document.getElementById('carta-jugador-img');
 
-const moises = new Jugador("Moisés");
+//color bombillo:
 
-moises.cartas.push(new Carta(4, "verde", false, false));
-moises.cartas.push(new Carta(8, "rojo", false, false));
-moises.cartas.push(new Carta(8, "azul", false, false));
+const color_indicador = document.getElementById('color-indicator');
 
-moises.cartas.push(new Carta(8, "rojo", false, false));
-moises.cartas.push(new Carta(4, "azul", false, false));
-moises.cartas.push(new Carta(2, "amarillo", false, false));
-moises.cartas.push(new Carta(1, "azul", false, false));
+const img_carta_jugador = document.getElementById('img-carta-jugador');
+const img_carta_partida = document.getElementById('img-carta-partida');
 
+const moises = new Jugador("Moises");
+const hugo = new Enemigo("Hugo");
 
+const partida = new Partida(moises,hugo, img_carta_partida, color_indicador);
 
-moises.seleccionarCarta(carta_jugador_img);
+moises.cartas.push(new Carta(1,"rojo", false,false));
+moises.cartas.push(new Carta(7,"rojo", false,false));
+moises.cartas.push(new Carta(3,"rojo", false,false));
+moises.cartas.push(new Carta(1,"azul", false,false));
 
+console.log(moises.cartas);
+
+moises.seleccionarCarta(img_carta_jugador, partida);

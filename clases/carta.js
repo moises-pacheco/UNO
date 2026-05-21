@@ -58,6 +58,11 @@ export class Carta {
     return this.color;
   }
 
+  //Método para devolver el número de la carta.
+  getNumero(){
+    return this.numero;
+  }
+
 
   //Obtener ruta de imágen.
 
