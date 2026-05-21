@@ -1,9 +1,9 @@
-import { Jugador } from "./jugador";
-import { Partida } from "./partida";
+import { Jugador } from "./jugador.js";
+import { Partida } from "./partida.js";
 
 export class Enemigo extends Jugador {
-  constructor(nombre, cartas) {
-    super(nombre, cartas);
+  constructor(nombre) {
+    super(nombre);
   }
 
   // Método para que el enemigo seleccione la carta de manera aleatoria.

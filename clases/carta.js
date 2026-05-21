@@ -57,4 +57,11 @@ export class Carta {
   getColor() {
     return this.color;
   }
+
+
+  //Obtener ruta de imágen.
+
+  obtenerRutaImagen(){
+    return `img/cartas/cartas-normales/${this.numero}-color-${this.color}.png`
+  }
 }

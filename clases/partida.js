@@ -1,4 +1,4 @@
-import { Carta } from "./carta";
+import { Carta } from "./carta.js";
 
 export class Partida {
   constructor(jugador, enemigo) {
