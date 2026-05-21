@@ -1,4 +1,3 @@
-import { min } from "three/tsl";
 import { Jugador } from "./jugador";
 import { Partida } from "./partida";
 
