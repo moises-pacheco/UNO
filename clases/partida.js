@@ -13,7 +13,7 @@ export class Partida {
    */
 
   //Método para agregar la carta del jugador.
-  agregarCartaJugador(carta_jugador) {
+  jugarCarta(carta_jugador) {
     this.cartas_partida.push(carta_jugador);
   }
 

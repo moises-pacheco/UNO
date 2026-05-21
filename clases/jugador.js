@@ -1,11 +1,12 @@
+import { Carta } from "./carta";
 import { Cartas_Mazo } from "./cartas-mazo";
 import { Partida } from "./partida";
 
 export class Jugador {
-  constructor(nombre, cartas, ) {
+  constructor(nombre, cartas) {
     this.nombre = nombre; // Nombre del jugador.
     this.cartas = []; // Crear un array de cartas para almacenar las cartas.
-    
+    this.carta_seleccionada = null;
   }
 
 
@@ -24,6 +25,9 @@ export class Jugador {
  * @param {Partida} partida 
  */
 
+    //1. Permite al jugador seleccionar una carta. [<- A, D ->]
+    //2. Si la carta seleccionada no coincide con el color o no se puede utilizar, se bloquea.
+
   lanzarCarta(partida) {
     console.log("qué carta quieres lanzar?"); // -> Le pregunta al jugador.
     let carta_posicion = 0; // -> Se inicializa una variable para saber la posición de la iteración.
@@ -32,10 +36,7 @@ export class Jugador {
       carta_posicion++; // -> Se le suma +1 a la variable carta_posicion.
     })
 
-    //1. Permite al jugador seleccionar una carta. [<- A, D ->]
-    //2. Si la carta seleccionada no coincide con el color o no se puede utilizar, se bloquea.
-
-    partida.agregarCartaJugador();
+    partida.jugarCarta();
 
     console.log("El jugador lanza la carta.");
   }
@@ -63,9 +64,13 @@ export class Jugador {
     
   }
 
-
   //Método para que el jugador pueda recibir una carta del mazo.
-  recibirCarta(){
 
+  /**
+   * @param {Carta} carta 
+   */
+
+  recibirCarta(carta){
+    this.cartas.push(carta); // Recibe la carta y la agrega al array de cartas del jugador.
   }
 }
