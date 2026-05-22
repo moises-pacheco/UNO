@@ -6,31 +6,26 @@ export class Enemigo extends Jugador {
     super(nombre);
   }
 
-  // Método para que el enemigo seleccione la carta de manera aleatoria.
-  seleccionarCarta() {
-    let carta_seleccionada = this.cartas[this.generarNumeroAleatorioParaCartas]; // -> Selecciona una carta de manera aleatoria.
-    this.carta_seleccionada = carta_seleccionada; // -> Almacena la carta seleccionada en los atributos.
-  }
-
   /**
-   *
    * @param {Partida} partida
+   * @returns {boolean}
    */
-
-  // Método para que el enemigo lance la carta.
   lanzarCarta(partida) {
-    partida.jugarCarta(this.carta_seleccionada);
-  }
+    const ultimaCarta = partida.getUltimaCarta();
 
-  generarNumeroAleatorioParaCartas() {
-    let maximo_cartas = this.cartas.length; // Máximo de cartas del enemigo;
-    let minimo_cartas = 0; //Minimo de cartas del enemigo.
-    let numeroAleatorio = Math.floor(
-      Math.random() * (maximo_cartas - minimo_cartas + 1) + minimo_cartas,
-    ); // -> Número aleatorio.
-    return numeroAleatorio;
-  }
+    // Busca la primera carta válida
+    for (let i = 0; i < this.cartas.length; i++) {
+      const carta = this.cartas[i];
+      if (
+        ultimaCarta.getColor() === carta.getColor() ||
+        ultimaCarta.getNumero() === carta.getNumero()
+      ) {
+        partida.jugarCarta(carta);
+        this.cartas.splice(i, 1);
+        return true; // Jugó con éxito
+      }
+    }
 
-  //1. seleccionar una carta de manera aleatoria.
-  //2. lanzar la carta de manera aleatoria.
+    return false; // No pudo jugar ninguna carta
+  }
 }

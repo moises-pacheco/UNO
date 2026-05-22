@@ -9,12 +9,14 @@ export class Jugador {
     this.carta_seleccionada = null;
     this.carta_previsualizacion = null;
     this.jugador_indice_carta = 0; // Con este indice podré identifica dónde está parado el jugador.
+    this.miTurno = false;
   }
 
   //Método para seleccionar carta:
-  seleccionarCarta(carta_img, carta_mazo,cantidad_cartas, partida) {
-    //COMPRUEBA LA CARTA.
+  seleccionarCarta(carta_img, carta_mazo, cantidad_cartas, partida, alJugar) {
     const moverCartas = (tecla) => {
+
+      if (!this.miTurno) return;
 
       if (tecla.key.toLowerCase() === "r") {
         carta_mazo.entregarCartaJugador(this);
@@ -23,30 +25,29 @@ export class Jugador {
 
       if (tecla.key.toLowerCase() === "a") {
         if (this.jugador_indice_carta <= 0) {
-          this.jugador_indice_carta = 0; // Si quiere ir más atrás de la primera carta, lo lleva a la última carta.
-          return; // Sal de la función para que no baje más.
+          this.jugador_indice_carta = 0;
+          return;
         }
-
-        this.jugador_indice_carta--; //Si no cumple la condición, le resta.
+        this.jugador_indice_carta--;
       }
 
       if (tecla.key.toLowerCase() === "d") {
         if (this.jugador_indice_carta >= this.cartas.length - 1) {
-          this.jugador_indice_carta = this.cartas.length - 1; // Si quiere ir más alla de la longitud de las cartas, vuelve a la primera.
-          return; // Sal de la función para que no suba más.
+          this.jugador_indice_carta = this.cartas.length - 1;
+          return;
         }
-
-        this.jugador_indice_carta++; //Si no cumple la condición, le suma.
+        this.jugador_indice_carta++;
       }
 
       if (tecla.key === "Enter") {
-        this.carta_seleccionada = this.cartas[this.jugador_indice_carta]; //Guarda la carta seleccionada.
+        this.carta_seleccionada = this.cartas[this.jugador_indice_carta];
         this.lanzarCarta(partida);
+        if (!this.miTurno && alJugar) alJugar();
       }
 
       this.carta_previsualizacion = this.cartas[this.jugador_indice_carta];
       carta_img.src = this.carta_previsualizacion.obtenerRutaImagen();
-      cantidad_cartas.textContent = `${this.cartas.length} cartas` 
+      cantidad_cartas.textContent = `${this.cartas.length} cartas`;
     };
 
     document.addEventListener("keydown", moverCartas);
@@ -74,6 +75,7 @@ export class Jugador {
       if(this.jugador_indice_carta >= this.cartas.length){
         this.jugador_indice_carta = this.cartas.length - 1; // Si el indice sobresale del array, vuelve a meterlo dentro.
       }
+      this.miTurno = false;
     } else {
       console.log("No puedes utilizar esta carta");
     }

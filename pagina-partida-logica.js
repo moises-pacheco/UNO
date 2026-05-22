@@ -59,24 +59,58 @@ const cartas_cantidad_enemigo = document.getElementById("cartas-cantidad-enemigo
 
 //Componentes de partida:
 
+const turno_texto = document.querySelector(".turno-jugador h1");
 
-
-
-//Jugadores
 const moises = new Jugador("Moises");
 const hugo = new Enemigo("Hugo");
-//Partida
-const partida = new Partida(moises,hugo, img_carta_partida, color_indicador);
-//Mazo
+const partida = new Partida(moises, hugo, img_carta_partida, color_indicador);
 const mazo = new Cartas_Mazo();
 
 mazo.repartirCartas(partida.getJugadoresPartida());
 
-while(true){
+let juegoTerminado = false;
 
+function revisarFinDelJuego() {
+  if (moises.cartas.length === 0) {
+    juegoTerminado = true;
+    turno_texto.textContent = "¡MOISÉS GANÓ!";
+    return true;
+  }
+  if (hugo.cartas.length === 0) {
+    juegoTerminado = true;
+    turno_texto.textContent = "¡HUGO GANÓ!";
+    return true;
+  }
+  return false;
 }
 
+function turnoEnemigo() {
+  if (juegoTerminado) return;
+  turno_texto.textContent = "TURNO DE HUGO";
 
+  setTimeout(() => {
+    if (juegoTerminado) return;
+    const jugo = hugo.lanzarCarta(partida);
+    if (!jugo) mazo.entregarCartaJugador(hugo);
 
+    cartas_cantidad_enemigo.textContent = `${hugo.cartas.length} cartas`;
+    if (revisarFinDelJuego()) return;
+    turnoJugador();
+  }, 1000);
+}
 
-moises.seleccionarCarta(img_carta_jugador,mazo,cartas_catidad_jugador, partida);
+function turnoJugador() {
+  if (juegoTerminado) return;
+  moises.miTurno = true;
+  turno_texto.textContent = "TURNO DE MOISÉS";
+  cartas_cantidad_enemigo.textContent = `${hugo.cartas.length} cartas`;
+  img_carta_jugador.src = moises.cartas[moises.jugador_indice_carta].obtenerRutaImagen();
+}
+
+moises.seleccionarCarta(img_carta_jugador, mazo, cartas_catidad_jugador, partida, ()     => {
+  if (juegoTerminado) return;
+  if (revisarFinDelJuego()) return;
+  turnoEnemigo();
+});
+
+turnoJugador();
