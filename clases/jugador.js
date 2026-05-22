@@ -12,7 +12,7 @@ export class Jugador {
   }
 
   //Método para seleccionar carta:
-  seleccionarCarta(carta_img, carta_mazo, partida) {
+  seleccionarCarta(carta_img, carta_mazo,cantidad_cartas, partida) {
     //COMPRUEBA LA CARTA.
     const moverCartas = (tecla) => {
 
@@ -46,6 +46,7 @@ export class Jugador {
 
       this.carta_previsualizacion = this.cartas[this.jugador_indice_carta];
       carta_img.src = this.carta_previsualizacion.obtenerRutaImagen();
+      cantidad_cartas.textContent = `${this.cartas.length} cartas` 
     };
 
     document.addEventListener("keydown", moverCartas);
@@ -87,4 +88,7 @@ export class Jugador {
   recibirCarta(carta) {
     this.cartas.push(carta); // Recibe la carta y la agrega al array de cartas del jugador.
   }
+
+
+
 }

@@ -49,4 +49,8 @@ export class Partida {
   getUltimaCarta() {
     return this.cartas_partida[this.cartas_partida.length - 1]; //Devuelve la última carta.
   }
+
+  getJugadoresPartida(){
+    return this.jugadores_partida;
+  }
 }
