@@ -11,39 +11,13 @@ export class Jugador {
     this.jugador_indice_carta = 0; // Con este indice podré identifica dónde está parado el jugador.
   }
 
-  /**
-   * Método para comprobar si el jugador tiene una carta para jugar la partida.
-   *
-   * @param {Partida} partida
-   * @param {Cartas_Mazo} carta_mazo
-   *
-   *
-   */
-  comprobarCartasJugador(carta_mazo, partida) {
-    for (let i = 0; i < this.cartas.length; i++) {
-      if (
-        this.cartas[i].getColor() == partida.getUltimaCarta().getColor() ||
-        this.cartas[i].getNumero() == partida.getUltimaCarta().getNumero()
-      ) {
-        return false; //Sale de la función porque ya encontró una carta parecida.
-      }
-    }
-
-    this.robarCartaMazo(carta_mazo);
-    return true;
-  }
-
-  /**
-   * @param {Partida} partida
-   * @param {HTMLImageElement} carta_img
-   */
-
   //Método para seleccionar carta:
   seleccionarCarta(carta_img, carta_mazo, partida) {
     //COMPRUEBA LA CARTA.
     const moverCartas = (tecla) => {
 
-      if (this.comprobarCartasJugador(carta_mazo, partida)) {
+      if (tecla.key.toLowerCase() === "r") {
+        carta_mazo.entregarCartaJugador(this);
         return;
       }
 
@@ -102,24 +76,6 @@ export class Jugador {
     } else {
       console.log("No puedes utilizar esta carta");
     }
-  }
-
-  //JSDoc
-  /**
-   * Dice explícitamente que la variable carta_mazo es un dato de tipo Cartas_Mazo
-   * @param {Cartas_Mazo} carta_mazo
-   */
-
-  //Método para que el jugador pueda robar una carta del mazo.
-  //Falta la última carta de la partida. -- PENDIENTE
-  robarCartaMazo(carta_mazo) {
-    const robarCarta = (tecla) => {
-      if (tecla.key.toLowerCase() === "r") {
-        carta_mazo.entregarCartaJugador(this); //Entrega la carta al jugador.
-        document.removeEventListener("keydown", robarCarta); // Después de usar el EventListener, deshabilitarlo.
-      }
-    };
-    document.addEventListener("keydown", robarCarta);
   }
 
   //Método para que el jugador pueda recibir una carta del mazo.

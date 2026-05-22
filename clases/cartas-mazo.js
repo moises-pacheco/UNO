@@ -47,7 +47,7 @@ export class Cartas_Mazo {
 
   repartirCartas(jugadores_partida) {
     //Bucle para identificar los jugadores.
-    for (let i = 0; i <= jugadores_partida.length; i++) {
+    for (let i = 0; i < jugadores_partida.length; i++) {
         this.entregarCartasAleatorias(jugadores_partida[i]); //Entrega la carta de manera aleatoria, ya sea amigo o enemigo
     }
   }
@@ -55,7 +55,7 @@ export class Cartas_Mazo {
   // Método para entregar una carta de manera aleatoria.
   entregarCartasAleatorias(jugador) {
     //Repite el bucle 7 veces y en cada iteracion reparte una carta de manera aleatoria.
-    for (let y = 0; y <= 7; y++) {
+    for (let y = 0; y < 7; y++) {
       jugador.recibirCarta(
         this.cartas[this.generarNumeroAleatorioParaPosicionDeCartas()],
       );
@@ -72,16 +72,15 @@ export class Cartas_Mazo {
 
   entregarCartaJugador(jugador) {
     //Si el color que está en la partida no la tiene el jugador, tiene que robar.
-    let longitud_maxima_mazo = this.cartas.length; // -> El máximo de cartas que tiene el mazo.
+    let longitud_maxima_mazo = this.cartas.length - 1; // -> El máximo de cartas que tiene el mazo.
     let longitud_minima_mazo = 0; // -> El mínimo de cartas que tiene el mazo.
     let numero_random = Math.floor( Math.random() * (longitud_maxima_mazo - longitud_minima_mazo + 1) + longitud_minima_mazo ); // -> Un número aleatorio para obtener una carta de ese mazo.
     jugador.cartas.push(this.cartas[numero_random]); // Al mazo de cartas que tiene el jguador, se le agregará una nueva carta de manera aleatoria del mazo del tablero.
-    console.log("Hola");
   }
 
   //Método para generar número aleatorio entre las cartas del mazo.
   generarNumeroAleatorioParaPosicionDeCartas() {
-    let maximo_cartas_mazo = this.cartas.length; // -> Máximo de cartas que hay en el mazo.
+    let maximo_cartas_mazo = this.cartas.length - 1; // -> Máximo de cartas que hay en el mazo.
     let minimo_cartas_mazo = 0; // -> Mínimo de cartas que hay en el mazo. El minimo debe ser 0
     let numeroAleatorio = Math.floor(
       Math.random() * (maximo_cartas_mazo - minimo_cartas_mazo + 1) +
