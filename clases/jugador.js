@@ -12,29 +12,57 @@ export class Jugador {
   }
 
   /**
+   * Método para comprobar si el jugador tiene una carta para jugar la partida.
+   *
+   * @param {Partida} partida
+   * @param {Cartas_Mazo} carta_mazo
+   *
+   *
+   */
+  comprobarCartasJugador(carta_mazo, partida) {
+    for (let i = 0; i < this.cartas.length; i++) {
+      if (
+        this.cartas[i].getColor() == partida.getUltimaCarta().getColor() ||
+        this.cartas[i].getNumero() == partida.getUltimaCarta().getNumero()
+      ) {
+        return false; //Sale de la función porque ya encontró una carta parecida.
+      }
+    }
+
+    this.robarCartaMazo(carta_mazo);
+    return true;
+  }
+
+  /**
    * @param {Partida} partida
    * @param {HTMLImageElement} carta_img
    */
 
   //Método para seleccionar carta:
-  seleccionarCarta(carta_img, partida) {
+  seleccionarCarta(carta_img, carta_mazo, partida) {
+    //COMPRUEBA LA CARTA.
     const moverCartas = (tecla) => {
+
+      if (this.comprobarCartasJugador(carta_mazo, partida)) {
+        return;
+      }
+
       if (tecla.key.toLowerCase() === "a") {
         if (this.jugador_indice_carta <= 0) {
-          this.jugador_indice_carta = this.cartas.length - 1; // Si quiere ir más atrás de la primera carta, lo lleva a la última carta.
+          this.jugador_indice_carta = 0; // Si quiere ir más atrás de la primera carta, lo lleva a la última carta.
+          return; // Sal de la función para que no baje más.
         }
-        console.log(this.jugador_indice_carta);
-        console.log(this.cartas.length);
-        this.jugador_indice_carta--;
+
+        this.jugador_indice_carta--; //Si no cumple la condición, le resta.
       }
 
       if (tecla.key.toLowerCase() === "d") {
-        if (this.jugador_indice_carta == this.cartas.length - 1) {
-          this.jugador_indice_carta = -1; // Si quiere ir más alla de la longitud de las cartas, vuelve a la primera.
+        if (this.jugador_indice_carta >= this.cartas.length - 1) {
+          this.jugador_indice_carta = this.cartas.length - 1; // Si quiere ir más alla de la longitud de las cartas, vuelve a la primera.
+          return; // Sal de la función para que no suba más.
         }
-        console.log(this.jugador_indice_carta);
-        console.log(this.cartas.length);
-        this.jugador_indice_carta++;
+
+        this.jugador_indice_carta++; //Si no cumple la condición, le suma.
       }
 
       if (tecla.key === "Enter") {
@@ -60,14 +88,20 @@ export class Jugador {
   //2. Si la carta seleccionada no coincide con el color o no se puede utilizar, se bloquea.
 
   lanzarCarta(partida) {
-    if(partida.getUltimaCarta().getColor() === this.carta_seleccionada.getColor() || 
-       partida.getUltimaCarta().getNumero() === this.carta_seleccionada.getNumero()
-  ){
-    partida.jugarCarta(this.carta_seleccionada); //El jugador juega la carta.
-    this.cartas.splice(this.jugador_indice_carta,1); //Se elimina dicha carta del mazo del jugador.
-  }else{
-    console.log("No puedes utilizar esta carta");
-  }
+    if (
+      partida.getUltimaCarta().getColor() ===
+        this.carta_seleccionada.getColor() ||
+      partida.getUltimaCarta().getNumero() ===
+        this.carta_seleccionada.getNumero()
+    ) {
+      partida.jugarCarta(this.carta_seleccionada); //El jugador juega la carta.
+      this.cartas.splice(this.jugador_indice_carta, 1); //Se elimina dicha carta del mazo del jugador.-
+      if(this.jugador_indice_carta >= this.cartas.length){
+        this.jugador_indice_carta = this.cartas.length - 1; // Si el indice sobresale del array, vuelve a meterlo dentro.
+      }
+    } else {
+      console.log("No puedes utilizar esta carta");
+    }
   }
 
   //JSDoc
@@ -78,22 +112,14 @@ export class Jugador {
 
   //Método para que el jugador pueda robar una carta del mazo.
   //Falta la última carta de la partida. -- PENDIENTE
-  robarCarta(carta_mazo) {
-    //Si el color que está en la partida no la tiene el jugador, tiene que robar.
-    let longitud_maxima_mazo = carta_mazo.cartas.length; // -> El máximo de cartas que tiene el mazo.
-    let longitud_minima_mazo = 1; // -> El mínimo de cartas que tiene el mazo.
-    let numero_random = Math.floor(
-      Math.random() * (longitud_maxima_mazo - longitud_minima_mazo + 1) +
-        longitud_minima_mazo,
-    ); // -> Un número aleatorio para obtener una carta de ese mazo.
-
-    // Al mazo de cartas que tiene el jugador, se le agregará una nueva carta de manera aleatoria del mazo del tablero.
-    this.cartas.push(carta_mazo.cartas[numero_random]);
-
-    console.log(`Se ha agregado una nueva carta al jugador: ${this.nombre}`);
-    console.log(
-      `Cantidad de cartas que tiene el jugador ${this.nombre} son: ${this.cartas.length}`,
-    );
+  robarCartaMazo(carta_mazo) {
+    const robarCarta = (tecla) => {
+      if (tecla.key.toLowerCase() === "r") {
+        carta_mazo.entregarCartaJugador(this); //Entrega la carta al jugador.
+        document.removeEventListener("keydown", robarCarta); // Después de usar el EventListener, deshabilitarlo.
+      }
+    };
+    document.addEventListener("keydown", robarCarta);
   }
 
   //Método para que el jugador pueda recibir una carta del mazo.

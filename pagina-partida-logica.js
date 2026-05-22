@@ -49,6 +49,7 @@ function iniciar_pausar_musica() {
 
 const color_indicador = document.getElementById('color-indicator');
 
+const mazo = new Cartas_Mazo();
 const img_carta_jugador = document.getElementById('img-carta-jugador');
 const img_carta_partida = document.getElementById('img-carta-partida');
 
@@ -58,10 +59,9 @@ const hugo = new Enemigo("Hugo");
 const partida = new Partida(moises,hugo, img_carta_partida, color_indicador);
 
 moises.cartas.push(new Carta(1,"rojo", false,false));
-moises.cartas.push(new Carta(7,"rojo", false,false));
-moises.cartas.push(new Carta(3,"rojo", false,false));
+moises.cartas.push(new Carta(4,"amarillo", false,false));
 moises.cartas.push(new Carta(1,"azul", false,false));
 
 console.log(moises.cartas);
 
-moises.seleccionarCarta(img_carta_jugador, partida);
+moises.seleccionarCarta(img_carta_jugador,mazo, partida);

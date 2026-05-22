@@ -13,7 +13,7 @@ export class Cartas_Mazo {
     //Cartas normales y cartas con acción
     for (const color of colores) {
       // 1 carta de número 0
-      this.cartas.push(new Carta(0, color, false, false));
+      // this.cartas.push(new Carta(0, color, false, false));
 
       // 2 cartas de números 1-9
       for (let num = 1; num <= 9; num++) {
@@ -21,20 +21,22 @@ export class Cartas_Mazo {
         this.cartas.push(new Carta(num, color, false, false));
       }
 
+      // -- COMENTADO POR EL MOMENTO --
       // 2 cartas de reversa (placeholder número 0)
-      this.cartas.push(new Carta(0, color, true, false));
-      this.cartas.push(new Carta(0, color, true, false));
+      // this.cartas.push(new Carta(0, color, true, false));
+      // this.cartas.push(new Carta(0, color, true, false));
 
-      // 2 cartas de bloqueo (placeholder número 0)
-      this.cartas.push(new Carta(0, color, false, true));
-      this.cartas.push(new Carta(0, color, false, true));
+      // // 2 cartas de bloqueo (placeholder número 0)
+      // this.cartas.push(new Carta(0, color, false, true));
+      // this.cartas.push(new Carta(0, color, false, true));
     }
 
+    // -- COMENTADO POR EL MOMENTO --
     //Asignar los comodines (solo permiten cuatro cartas para +4 y cuatro cartas para cambio de color).
-    for (let i = 0; i <= 4; i++) {
-      this.cartas.push(new Cartas_Comodin("Más cuatro", true, false)); // Carta: +4
-      this.cartas.push(new Cartas_Comodin("Cambio de color", false, true)); // Carta: Cambio de color.
-    }
+    // for (let i = 0; i <= 4; i++) {
+    //   this.cartas.push(new Cartas_Comodin("Más cuatro", true, false)); // Carta: +4
+    //   this.cartas.push(new Cartas_Comodin("Cambio de color", false, true)); // Carta: Cambio de color.
+    // }
   }
 
   //Método para repatir cartas y que las cartas se asignen de manera aleatoria.
@@ -46,14 +48,7 @@ export class Cartas_Mazo {
   repartirCartas(jugadores_partida) {
     //Bucle para identificar los jugadores.
     for (let i = 0; i <= jugadores_partida.length; i++) {
-      if (jugadores_partida[i] instanceof Jugador) {
-        //Bucle para repartir 7 cartas en cada iteración para el 'Jugador'.
-        this.entregarCartasAleatorias(jugadores_partida[i]); //Entrega la carta de manera aleatoria
-      }
-      //Bucle para repartir 7 cartas en cada iteración para el 'Enemigo'
-      if (jugadores_partida[i] instanceof Enemigo) {
-        this.entregarCartasAleatorias(jugadores_partida[i]); //Entrega la carta de manera aleatoria
-      }
+        this.entregarCartasAleatorias(jugadores_partida[i]); //Entrega la carta de manera aleatoria, ya sea amigo o enemigo
     }
   }
 
@@ -67,10 +62,27 @@ export class Cartas_Mazo {
     }
   }
 
+  //Método para entregar una única carta al jugador si tiene que robar.
+  /**
+   *
+   * @param {Jugador} jugador
+   * 
+   * 
+   */
+
+  entregarCartaJugador(jugador) {
+    //Si el color que está en la partida no la tiene el jugador, tiene que robar.
+    let longitud_maxima_mazo = this.cartas.length; // -> El máximo de cartas que tiene el mazo.
+    let longitud_minima_mazo = 0; // -> El mínimo de cartas que tiene el mazo.
+    let numero_random = Math.floor( Math.random() * (longitud_maxima_mazo - longitud_minima_mazo + 1) + longitud_minima_mazo ); // -> Un número aleatorio para obtener una carta de ese mazo.
+    jugador.cartas.push(this.cartas[numero_random]); // Al mazo de cartas que tiene el jguador, se le agregará una nueva carta de manera aleatoria del mazo del tablero.
+    console.log("Hola");
+  }
+
   //Método para generar número aleatorio entre las cartas del mazo.
   generarNumeroAleatorioParaPosicionDeCartas() {
     let maximo_cartas_mazo = this.cartas.length; // -> Máximo de cartas que hay en el mazo.
-    let minimo_cartas_mazo = 1; // -> Mínimo de cartas que hay en el mazo.
+    let minimo_cartas_mazo = 0; // -> Mínimo de cartas que hay en el mazo. El minimo debe ser 0
     let numeroAleatorio = Math.floor(
       Math.random() * (maximo_cartas_mazo - minimo_cartas_mazo + 1) +
         minimo_cartas_mazo,
