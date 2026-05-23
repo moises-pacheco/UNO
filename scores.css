@@ -1,0 +1,136 @@
+
+        
+
+        /* Configuración base del cuerpo */
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Special Elite', 'Courier New', Courier, monospace;
+            background-image: url(Imágenes/MonstruoPerfilIzq.png);
+            background-position: 20px center;
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        /* Contenedor centrado */
+        .tabla {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: first baseline;
+            min-height: 100vh;
+            padding: 50px 20px 0;
+            gap:  10px;
+        }
+
+        .tablaDentro{
+            display: flex;
+            flex-direction: column;
+            justify-content: left;
+            align-items: first baseline;
+            text-align: center;
+            padding-left: 50px;
+            max-width: 100%;
+        }
+
+        .tabla table {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        /* Título del marcador */
+        .header-title {
+            text-align: center;
+            color: #ff1a1a; /* Rojo brillante temático */
+            font-size: 28px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-shadow: 0 0 8px rgba(255, 26, 26, 0.6);
+        }
+
+        /* Estructura de la Tabla */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #121212;
+            box-shadow: 0 0 20px rgba(255, 26, 26, 0.15);
+        }
+
+        /* Encabezados de columna (3 columnas) */
+        th {
+            background-color: #1a0000;
+            color: #ff1a1a;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border: 2px solid #ff1a1a; /* Borde rojo */
+            padding: 14px;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        /* Celdas de las filas (4 filas de datos) */
+        td {
+            border: 2px solid #ff1a1a; /* Borde rojo */
+            padding: 14px;
+            font-size: 16px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        /* Efecto alterno para las filas (Zebra striping oscuro) */
+        tr:nth-child(even) td {
+            background-color: #181818;
+        }
+
+        /* Estilos específicos para cada columna */
+        .name {
+            color: #ffffff;
+            text-align: left;
+            padding-left: 25px;
+        }
+
+        .score {
+            color: #ff4d4d; /* Puntuación resaltada en un tono rojo más vivo */
+            font-weight: bold;
+        }
+
+        .date {
+            color: #8a8a8a; /* Fecha en un tono gris desgastado */
+        }
+        .titulo{
+            color: #ff1a1a;
+            box-shadow: 0 5px #990f0f;
+            border: #ff1a1a;
+            border: 2px solid #ff1a1a;
+            padding: 10px 15px;
+            border-radius: 20px;
+            background-color: #1a0000;
+        }
+
+        .flecha {
+           display: flex;
+            z-index: 999;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 14px;
+            background: transparent;
+            color: #ff0000; /* texto rojo */
+            border: 2px solid rgba(255,0,0,0.85); 
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            text-decoration: none;
+            margin: 0 0 0 250px;
+            }

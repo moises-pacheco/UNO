@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Menú UNO</title>
+<link rel="stylesheet" href="menu.css">
+<link rel="stylesheet" href="menu.js">
+</head>
+<body>
+    <img src="Imágenes/LogoUnoBueno.png" alt="Logo" class="top-logo" />
+<button id="music-btn" class="music-btn" aria-pressed="false" title="Silenciar / Activar sonido">🔊</button>
+<audio src="Música/canciónMenú.m4a" id="bg-music" loop></audio>
+</audio>
+
+<script>
+  const musicBtn = document.getElementById('music-btn');
+  const bgMusic = document.getElementById('bg-music');
+
+  musicBtn.addEventListener('click', () => {
+    // Comprobamos si la música está pausada
+    if (bgMusic.paused) {
+      bgMusic.play(); // Reproduce la música
+      bgMusic.volume = 0.02; 
+      musicBtn.textContent = '🔊'; // Cambia el icono si quieres (o mantenlo igual)
+      musicBtn.setAttribute('aria-pressed', 'true');
+    } else {
+      bgMusic.pause(); // Pausa la música
+      musicBtn.textContent = '🔇'; // Cambia el icono a silenciado
+      musicBtn.setAttribute('aria-pressed', 'false');
+    }
+  });
+</script>
+
+<div class="center-screen">
+    <div class="button-row">
+        <a class="btn" href= "LINK 1"_blank" rel="noopener">PLAY</a>
+        <a class="btn" href="scores.html"  rel="noopener">BEST SCORES</a>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,122 @@
+
+
+/* Hace que la imagen de fondo cubra toda la ventana, centrada y sin repetición */
+html, body {
+height: 100%;
+margin: 0;
+}
+body {
+background-image: url(Imágenes/FondoMenú.png);
+background-position: center center;
+background-repeat: no-repeat;
+background-size: cover;
+background-attachment: fixed;
+}
+
+/*Imagen de "Uno" logo*/
+.top-logo {
+position: fixed; /* lo mantiene visible aunque se haga scroll */
+top: 50px; /* distancia desde el borde superior */
+left: 50%; /* colocación horizontal inicial */
+transform: translateX(-50%); /* centra horizontalmente */
+z-index: 998; /* encima del fondo, detrás del mute (mute z-index 999) */
+display: block;
+max-width: 45vw; /* tamaño máximo relativo a la ventana (ajusta) */
+width: 650px; /* tamaño por defecto */
+height: auto;
+pointer-events: none; /* evita que el logo interfiera con clicks */
+}
+
+/*Boton del sonido de la música*/
+.music-btn {
+position: fixed;
+top: 18px;
+right: 18px;
+z-index: 999;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+padding: 10px 14px;
+background: transparent;
+color: #ff0000; /* texto rojo */
+border: 2px solid rgba(255,0,0,0.85); 
+border-radius: 8px;
+font-size: 18px;
+cursor: pointer;
+text-decoration: none;
+transition: background-color 120ms ease, transform 120ms ease;
+}
+.music-btn:hover, .mute-btn:focus {
+     background: rgba(255,255,255,0.06); transform: translateY(-2px); outline: none;
+    }
+
+/* Contenedor que centra vertical y horizontalmente */
+.center-screen {
+height: 100%;
+display: flex;
+align-items: center; /* centra verticalmente */
+justify-content: center;/* centra horizontalmente */
+}
+
+/* Caja que contiene los botones (para separarlos y permitir responsive) */
+.button-row {
+display: flex;
+flex-direction: column;
+gap: 20px; /* separación entre botones */
+flex-wrap: wrap; /* se adaptan en pantallas pequeñas */
+justify-content: center;
+align-items: center;
+padding: 0 20px;
+box-sizing: border-box;
+}
+
+/* Estilo de los "botones" que son enlaces con apariencia de botón */
+.btn {
+display: inline-block;
+padding: 14px 26px;
+text-decoration: none;
+background: transparent; /* fondo transparente */
+color: #ff0000; /* texto rojo */
+border: 0px solid rgba(255,0,0,0.8); /* borde rojo semi-opaco (opcional) */
+border-radius: 0px;
+font-weight: 1000;
+letter-spacing: 0.4px;
+transition: background-color 150ms ease, color 150ms ease, transform 120ms ease;
+cursor: pointer;
+text-align: center;
+white-space: nowrap;
+font-size: 28px;
+}
+
+/* Hover / foco: un ligero efecto (opcional) */
+.btn:hover,
+.btn:focus {
+transform: translateY(-2px);
+outline: none;
+}
+
+a{
+    font-family: "Special Elite" ;
+}
+
+
+
+/* Responsive en pantallas muy pequeñas. */
+@media (max-width: 420px) {
+.button-row {
+gap: 12px;
+}
+.btn {
+flex: 1 1 100%;
+padding: 12px;
+}
+}
+
+#volume-slider {
+  position: fixed;
+  top: 28px; /* Ajusta este valor para que quede alineado con tu botón */
+  right: 80px; /* Lo mueve a la izquierda del botón de mute */
+  z-index: 999;
+  accent-color: #ff0000; /* Hace que la barra sea de color rojo temático */
+  cursor: pointer;
+}
